@@ -162,3 +162,12 @@ The latest preview shares Gateway acquisition, timestamps and quality across FC,
 2026-11-05 预览修复：已复现并修复未知外部订阅导致 Host 停止、同源多 ROS 话题产生重复订阅，以及重叠适配器授权覆盖设备归属。新增来源失效隔离、ROS 多话题独立质量、双向授权顺序及整批越权拒绝回归；实现仍在 [PR #15](https://github.com/chuanjianghe1024-cmd/FluentControl/pull/15) / [PR #16](https://github.com/chuanjianghe1024-cmd/FluentControl/pull/16)，保持待合并，不创建发行附件。原逐信号时间戳修复保留。请以 PR 最新提交的 CI 为准；C3 固件不变，实体联调仍待验证。
 
 Preview fixes reproduce and address unknown-source Host termination, duplicate ROS selectors when one source feeds multiple topics, and overlapping adapter grants replacing device ownership. Regression tests cover isolation, independent output quality, grant ordering and atomic rejection of unauthorized batches. PRs #15/#16 remain open; no release assets or C3 firmware changes. Per-signal timestamp handling is retained; check exact-commit CI separately from physical acceptance.
+
+
+## C3 小节点与接入桥预览 / Wireless bridge preview
+
+正在开发 ESP-NOW 小节点与 BTHome v2 接入桥，配套 Gateway 复用现有外部设备授权及实时订阅。固件实现保留在私有 FCS 仓库；公开的部署说明、配置示例和 Gateway 代码见 [FluentControl PR #22](https://github.com/chuanjianghe1024-cmd/FluentControl/pull/22) 与 [接入指南](https://github.com/chuanjianghe1024-cmd/FluentControl/blob/codex/wireless-bridge/docs/fcs-wireless-bridge.md)。
+
+这是未发布预览，本仓库现有 Release 不包含此功能；没有新增/替换附件或标签。需要配套开发固件、USB 配对和显式启动 worker。BTHome 首版仅支持选定的未加密 v2 广播子集，MAC 白名单不是身份认证；无线距离、共存、恢复和长期运行待实机验收，不支持多跳、通用 HA Bluetooth Proxy 或自动云上传。
+
+An unreleased C3 ESP-NOW/BTHome bridge preview reuses Gateway grants and live subscriptions. Firmware sources remain private; public Gateway code and deployment examples are linked above. Existing driver releases are unchanged and do not include this feature. Matching development firmware, USB provisioning and an explicitly run trusted worker are required. BLE broadcasts are unauthenticated; physical RF/coexistence/recovery acceptance is pending. No release assets, tags, automatic sharing or cloud upload are created.
