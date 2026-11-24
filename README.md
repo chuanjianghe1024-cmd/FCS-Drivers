@@ -136,14 +136,14 @@ Future official artifacts must be eligible for distribution under the stated ter
 
 ## Gateway OPC UA 预览状态 / OPC UA preview status
 
-Gateway 的 OPC UA 适配器已进入开发预览（[实现与说明](https://github.com/chuanjianghe1024-cmd/FluentControl/blob/codex/opcua-preview/docs/fcs-opcua.md)）：可配置只读信号目录、实时变化订阅与一级网关挂载，需显式交换并信任应用证书。C3 固件协议不变；共享、云上传仍由用户主动选择。当前尚无 FCSD OPC UA 发行附件，FC 的既有安装包也不因此自动具备此功能。开发构建和 CI 不等于真实 C3、Windows USB、NAS/Pi 已完成验收。
+Gateway 的 OPC UA 适配器已进入开发预览（[实现与说明](https://github.com/chuanjianghe1024-cmd/FluentControl/blob/main/docs/fcs-opcua.md)）：可配置只读信号目录、实时变化订阅与一级网关挂载，需显式交换并信任应用证书。C3 固件协议不变；共享、云上传仍由用户主动选择。当前尚无 FCSD OPC UA 发行附件，FC 的既有安装包也不因此自动具备此功能。开发构建和 CI 不等于真实 C3、Windows USB、NAS/Pi 已完成验收。
 
 The optional Gateway OPC UA adapter is in development preview: explicit read-only signals, change subscriptions and one-hop mounts with certificate trust. C3 firmware remains unchanged, and sharing/cloud upload stay opt-in. FCSD has no OPC UA release asset yet, and existing FC installers do not gain the feature automatically. Development builds and CI do not establish physical C3, Windows USB or NAS/Pi acceptance. See the linked implementation guide for setup and current limits.
 
 
 ## Gateway CAN / ROS 2 预览状态 / CAN and ROS 2 preview
 
-Gateway 开发分支已加入只读 CAN/SocketCAN、ROS 2 指定话题接入与 FCS 遥测输出，外部节点共用设备/传感器/信号目录。FC 继续仅订阅，C3 固件不变。配置默认禁用；使用前须准备匹配的 CAN 适配器、接线/波特率与厂商报文资料，并明确设备接入许可及 Gateway 信号授权。具体步骤和限制见 [接入指南](https://github.com/chuanjianghe1024-cmd/FluentControl/blob/codex/gateway-adapters/docs/fcs-adapters.md) 和 [PR #15](https://github.com/chuanjianghe1024-cmd/FluentControl/pull/15)。
+Gateway 开发分支已加入只读 CAN/SocketCAN、ROS 2 指定话题接入与 FCS 遥测输出，外部节点共用设备/传感器/信号目录。FC 继续仅订阅，C3 固件不变。配置默认禁用；使用前须准备匹配的 CAN 适配器、接线/波特率与厂商报文资料，并明确设备接入许可及 Gateway 信号授权。具体步骤和限制见 [接入指南](https://github.com/chuanjianghe1024-cmd/FluentControl/blob/main/docs/fcs-adapters.md) 和 [PR #15](https://github.com/chuanjianghe1024-cmd/FluentControl/pull/15)。
 
 当前属于开发预览，FCSD 尚无对应发行附件；既有 FC 安装包不会自动新增这些功能。自动化软件测试与实体 CAN/机器人、C3、NAS/Pi 验收分别记录；没有 CAN 发送、通用总线解锁、车辆/机器人控制或硬实时保证。
 
@@ -152,22 +152,22 @@ The Gateway development branch adds read-only CAN/SocketCAN, explicit ROS 2 impo
 
 ## 统一订阅与有线 ROS 2 / Shared subscriptions and Ethernet ROS 2
 
-最新开发预览将 FC、Gateway 脚本、ROS 遥测与 OPC UA 本地导出接到同一 Gateway 订阅核心，共享采集、时间和有效状态；ROS/DDS 与 OPC UA 保留独立协议适配。有线 ROS 2 通过以太网/IP 接入，CAN 继续走 SocketCAN。C3 固件及恢复方式不变。见 [PR #16](https://github.com/chuanjianghe1024-cmd/FluentControl/pull/16) 与 [部署及实测指南](https://github.com/chuanjianghe1024-cmd/FluentControl/blob/codex/gateway-subscriptions/docs/fcs-subscriptions.md)。
+最新开发预览将 FC、Gateway 脚本、ROS 遥测与 OPC UA 本地导出接到同一 Gateway 订阅核心，共享采集、时间和有效状态；ROS/DDS 与 OPC UA 保留独立协议适配。有线 ROS 2 通过以太网/IP 接入，CAN 继续走 SocketCAN。C3 固件及恢复方式不变。见 [PR #16](https://github.com/chuanjianghe1024-cmd/FluentControl/pull/16) 与 [部署及实测指南](https://github.com/chuanjianghe1024-cmd/FluentControl/blob/main/docs/fcs-subscriptions.md)。
 
 客户端与 Gateway 需要配套预览版本，旧安装包不会自动获得新 API。软件测试包含跨两个独立容器网络节点的真实 DDS；实体网卡、网线/交换机、机器人及 FC 联动仍待验证。此仓库仍无对应正式附件，不把 CI 预览包当成已验收固件。
 
 The latest preview shares Gateway acquisition, timestamps and quality across FC, scripts, ROS telemetry and local OPC UA exports while keeping protocol adapters separate. Wired ROS uses Ethernet/IP; CAN retains SocketCAN. C3 firmware and recovery are unchanged. Match preview client/Gateway versions; existing installers do not gain the new API. Cross-container DDS tests are separate from physical NIC/cable/switch, robot and FC acceptance. No production release assets are added; see the linked PR and guide.
 
 
-2026-11-05 预览修复：已复现并修复未知外部订阅导致 Host 停止、同源多 ROS 话题产生重复订阅，以及重叠适配器授权覆盖设备归属。新增来源失效隔离、ROS 多话题独立质量、双向授权顺序及整批越权拒绝回归；实现仍在 [PR #15](https://github.com/chuanjianghe1024-cmd/FluentControl/pull/15) / [PR #16](https://github.com/chuanjianghe1024-cmd/FluentControl/pull/16)，保持待合并，不创建发行附件。原逐信号时间戳修复保留。请以 PR 最新提交的 CI 为准；C3 固件不变，实体联调仍待验证。
+2026-11-05 预览修复：已复现并修复未知外部订阅导致 Host 停止、同源多 ROS 话题产生重复订阅，以及重叠适配器授权覆盖设备归属。新增来源失效隔离、ROS 多话题独立质量、双向授权顺序及整批越权拒绝回归；实现见已合并的 [PR #15](https://github.com/chuanjianghe1024-cmd/FluentControl/pull/15) / [PR #16](https://github.com/chuanjianghe1024-cmd/FluentControl/pull/16)，已于 2026-11-24 合入 main，不创建发行附件。原逐信号时间戳修复保留。请以 PR 最新提交的 CI 为准；C3 固件不变，实体联调仍待验证。
 
-Preview fixes reproduce and address unknown-source Host termination, duplicate ROS selectors when one source feeds multiple topics, and overlapping adapter grants replacing device ownership. Regression tests cover isolation, independent output quality, grant ordering and atomic rejection of unauthorized batches. PRs #15/#16 remain open; no release assets or C3 firmware changes. Per-signal timestamp handling is retained; check exact-commit CI separately from physical acceptance.
+Preview fixes reproduce and address unknown-source Host termination, duplicate ROS selectors when one source feeds multiple topics, and overlapping adapter grants replacing device ownership. Regression tests cover isolation, independent output quality, grant ordering and atomic rejection of unauthorized batches. PRs #15/#16 were merged into main on 2026-11-24; no release assets or C3 firmware changes. Per-signal timestamp handling is retained; check exact-commit CI separately from physical acceptance.
 
 
 ## C3 小节点与接入桥预览 / Wireless bridge preview
 
-正在开发 ESP-NOW 小节点与 BTHome v2 接入桥，配套 Gateway 复用现有外部设备授权及实时订阅。固件实现保留在私有 FCS 仓库；公开的部署说明、配置示例和 Gateway 代码见 [FluentControl PR #22](https://github.com/chuanjianghe1024-cmd/FluentControl/pull/22) 与 [接入指南](https://github.com/chuanjianghe1024-cmd/FluentControl/blob/codex/wireless-bridge/docs/fcs-wireless-bridge.md)。
+ESP-NOW 小节点与 BTHome v2 接入桥的首版实现已于 2026-11-24 合入 main，配套 Gateway 复用现有外部设备授权及实时订阅。固件实现保留在私有 FCS 仓库；公开的部署说明、配置示例和 Gateway 代码见 [FluentControl PR #22](https://github.com/chuanjianghe1024-cmd/FluentControl/pull/22) 与 [接入指南](https://github.com/chuanjianghe1024-cmd/FluentControl/blob/main/docs/fcs-wireless-bridge.md)。
 
 这是未发布预览，本仓库现有 Release 不包含此功能；没有新增/替换附件或标签。需要配套开发固件、USB 配对和显式启动 worker。BTHome 首版仅支持选定的未加密 v2 广播子集，MAC 白名单不是身份认证；无线距离、共存、恢复和长期运行待实机验收，不支持多跳、通用 HA Bluetooth Proxy 或自动云上传。
 
-An unreleased C3 ESP-NOW/BTHome bridge preview reuses Gateway grants and live subscriptions. Firmware sources remain private; public Gateway code and deployment examples are linked above. Existing driver releases are unchanged and do not include this feature. Matching development firmware, USB provisioning and an explicitly run trusted worker are required. BLE broadcasts are unauthenticated; physical RF/coexistence/recovery acceptance is pending. No release assets, tags, automatic sharing or cloud upload are created.
+The first C3 ESP-NOW/BTHome bridge implementation was merged into main on 2026-11-24 and remains an unreleased preview. It reuses Gateway grants and live subscriptions. Firmware sources remain private; public Gateway code and deployment examples are linked above. Existing driver releases are unchanged and do not include this feature. Matching development firmware, USB provisioning and an explicitly run trusted worker are required. BLE broadcasts are unauthenticated; physical RF/coexistence/recovery acceptance is pending. No release assets, tags, automatic sharing or cloud upload are created.
