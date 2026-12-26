@@ -171,3 +171,11 @@ ESP-NOW 小节点与 BTHome v2 接入桥的首版实现已于 2026-11-24 合入 
 这是未发布预览，本仓库现有 Release 不包含此功能；没有新增/替换附件或标签。需要配套开发固件、USB 配对和显式启动 worker。BTHome 首版仅支持选定的未加密 v2 广播子集，MAC 白名单不是身份认证；无线距离、共存、恢复和长期运行待实机验收，不支持多跳、通用 HA Bluetooth Proxy 或自动云上传。
 
 The first C3 ESP-NOW/BTHome bridge implementation was merged into main on 2026-11-24 and remains an unreleased preview. It reuses Gateway grants and live subscriptions. Firmware sources remain private; public Gateway code and deployment examples are linked above. Existing driver releases are unchanged and do not include this feature. Matching development firmware, USB provisioning and an explicitly run trusted worker are required. BLE broadcasts are unauthenticated; physical RF/coexistence/recovery acceptance is pending. No release assets, tags, automatic sharing or cloud upload are created.
+
+## 设备树与单板查看 / Device tree and local dashboard
+
+新开发版允许一块已配网的 ESP32-C3 在可信局域网内独立提供只读状态页。使用配套开发固件后，可在手机浏览器打开 `http://<C3 的局域网 IPv4>:8766/` 查看光照、剩余资源和桥接节点状态。无需常开电脑。页面使用明文 HTTP，只适用于受信任的网络，请勿做公网端口映射。
+
+集中管理仍由 Windows 或 Linux Gateway 提供。FC 只需选择订阅信号。跨网关挂载和网站共享需另行授权，单板不会自动上云。详见 [FluentControl PR #29](https://github.com/chuanjianghe1024-cmd/FluentControl/pull/29) 的设备树与验证指南。本预览尚未发布，本次没有新增固件附件或更改恢复包，实机验收待完成。
+
+A compatible development build lets a Wi-Fi configured ESP32-C3 serve a read-only light, resource and bridge status page at `http://<C3 LAN IPv4>:8766/` with the PC off. Use a trusted LAN only. The dashboard uses plain HTTP and must stay off the public internet. Windows or Linux Gateway provides central management, while FC selects a signal to subscribe to. Remote mounts and website sharing require explicit setup. A standalone board does not upload automatically. See the linked FC preview for validation steps. This documentation update ships no firmware or recovery binaries. Physical acceptance is pending.
