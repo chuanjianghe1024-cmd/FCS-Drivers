@@ -10,6 +10,17 @@ Public driver, firmware and gateway downloads for FluentControl. This repository
 
 **The distribution repository is initialized; no production firmware is available yet. Versions and filenames below are naming examples, not published releases.**
 
+## C3 通用硬件模块开发预览 / C3 module preview
+
+同一款 FCS ESP32-C3 SuperMini 固件支持 BH1750 光照、SHT40 温湿度、门磁或按钮、PIR 人体感应。配套 Windows Gateway 在“硬件模块”中通过 USB 安装预设或导入 `.fcsmodule`、试读、调整后台采样和卸载。新装或恢复后先安装所需模块。清单仅绑定内置驱动，不能单独刷机。没有新增 PCB 要求。
+
+- [接线与开发规范 / Wiring and specification](https://github.com/chuanjianghe1024-cmd/FluentControl/blob/1e7d10e7c54e4fa1685d79997f96b0ed4606d1c8/docs/fcs-hardware-modules.md)
+- [四种清单示例 / Example manifests](https://github.com/chuanjianghe1024-cmd/FluentControl/tree/1e7d10e7c54e4fa1685d79997f96b0ed4606d1c8/examples/fcs-modules)
+
+上述链接固定到开发预览版本。尚未发布配套固件，实机验收待完成。请按后续 Release 标注的硬件版本、固件和 Gateway 配套使用。
+
+The linked preview describes four built-in inputs on the same FCS SuperMini firmware. Use matching Windows Gateway builds over USB to install a preset or manifest, test readings, configure individual sampling and remove modules. New or restored boards start empty. The example files only bind drivers. Compatible downloads and hardware acceptance are pending.
+
 ## 自制与验证
 
 自制流程由三个公开入口组成，无需访问私有开发仓库：
