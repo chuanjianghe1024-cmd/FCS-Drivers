@@ -10,6 +10,27 @@ Public driver, firmware and gateway downloads for FluentControl. This repository
 
 **The distribution repository is initialized; no production firmware is available yet. Versions and filenames below are naming examples, not published releases.**
 
+## S3 桌面助手开发预览 / S3 desktop assistant preview
+
+ESP32-S3-BOX-3 使用独立固件和板载触屏、麦克风、扬声器。它能独立读取本地 C3 信号，也能挂到 Windows 或 Linux Gateway。语音问答需另行配置主机服务。请核对板型，勿用 C3 恢复包刷写 S3。暂未发布 S3 固件，实机验收待完成。
+
+- [两种模式与验证步骤 / Setup and acceptance](https://github.com/chuanjianghe1024-cmd/FluentControl/blob/8ec4b58f267dab0cd8268666cd24e4f2f2679e22/docs/fcs-terminal.md)
+- [USB 配置与自检 / USB diagnostics](https://github.com/chuanjianghe1024-cmd/FluentControl/blob/8ec4b58f267dab0cd8268666cd24e4f2f2679e22/docs/fcs-terminal-usb.md)
+- [输入输出模块和配置示例 / I/O profiles](https://github.com/chuanjianghe1024-cmd/FluentControl/tree/8ec4b58f267dab0cd8268666cd24e4f2f2679e22/examples/fcs-terminal)
+
+The stock ESP32-S3-BOX-3 can act as a local read-only Gateway or attach to a Windows or Linux parent. Voice queries require an optional host service. The linked preview includes profiles and instructions. The BOX-3 requires its own firmware and cannot use a C3 recovery image. Hardware validation and a public firmware download are pending.
+
+## C3 通用硬件模块开发预览 / C3 module preview
+
+同一款 FCS ESP32-C3 SuperMini 固件支持 BH1750 光照、SHT40 温湿度、门磁或按钮、PIR 人体感应。配套 Windows Gateway 在“硬件模块”中通过 USB 安装预设或导入 `.fcsmodule`、试读、调整后台采样和卸载。新装或恢复后先安装所需模块。清单仅绑定内置驱动，不能单独刷机。没有新增 PCB 要求。
+
+- [接线与开发规范 / Wiring and specification](https://github.com/chuanjianghe1024-cmd/FluentControl/blob/1e7d10e7c54e4fa1685d79997f96b0ed4606d1c8/docs/fcs-hardware-modules.md)
+- [四种清单示例 / Example manifests](https://github.com/chuanjianghe1024-cmd/FluentControl/tree/1e7d10e7c54e4fa1685d79997f96b0ed4606d1c8/examples/fcs-modules)
+
+上述链接固定到开发预览版本。尚未发布配套固件，实机验收待完成。请按后续 Release 标注的硬件版本、固件和 Gateway 配套使用。
+
+The linked preview describes four built-in inputs on the same FCS SuperMini firmware. Use matching Windows Gateway builds over USB to install a preset or manifest, test readings, configure individual sampling and remove modules. New or restored boards start empty. The example files only bind drivers. Compatible downloads and hardware acceptance are pending.
+
 ## 自制与验证
 
 自制流程由三个公开入口组成，无需访问私有开发仓库：
