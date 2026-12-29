@@ -10,11 +10,22 @@ Public driver, firmware and gateway downloads for FluentControl. This repository
 
 **The distribution repository is initialized; no production firmware is available yet. Versions and filenames below are naming examples, not published releases.**
 
+## 新设备通电配对预览 / Wireless first use
+
+使用配套开发固件及逐板独立制标的 C3 时，首次认领只需接通电源。无需 USB 数据连接、额外网关、账号或公网。**机身 Wi-Fi 码请用系统相机扫描，网关一次性码请用手机应用扫描。** 当前为开发预览，尚未发布配套正式包。请勿将其他型号的开发板当作已制标的 FCS 设备。
+
+1. 用系统相机扫随板标签，或按标签密码连接对应的 FCS 热点。在通电后 10 分钟内用系统浏览器打开 `http://192.168.4.1/`，只在自己的可信设备热点中访问。核对板号并明确认领。
+2. 认领后可预览本地光照。先保存机主文件到安全的本地目录，再设置家庭 Wi-Fi。请在 3 分钟内完成，设备联网后热点约 20 秒关闭。不要上传、转发机主文件或把含有密码的二维码发到公开问题中。
+3. 需要桌面或手机长期订阅时，按[本地网关和手机配对指南](https://github.com/chuanjianghe1024-cmd/FluentControl/blob/main/docs/fcs-ownership.md)导入机主文件。发现附近设备不代表已授权。局域网配对不会启用云上传或远程控制。
+4. 已绑定的二手设备可由获授权的持有人通过可信电脑 USB 核对完整板号、确认强制清空。抹除不可撤销，无需原账号。请保管电脑本次显示的新密码，重启后据此无线认领。旧标签不能重新取得权限。来源不明的设备请先核对硬件和固件。
+
+A newly labelled C3 starts its own password-protected setup network on power-up. Use the system camera for the Wi-Fi label, confirm the board ID at `http://192.168.4.1/`, save the owner file privately, then optionally configure Wi-Fi. No PC or account is required to claim. A previously bound board needs an explicit physical USB wipe for forced transfer. Use the new password shown once after erasure. The phone app uses a separate short-lived Gateway QR for subscriptions. This is a development preview, with no public firmware release.
+
 ## 设备归属与二手交接预览 / C3 ownership and resale
 
 新开发版 C3 使用原厂硬件编号识别主板，每次清空后重新认领都会产生不同的授权。检测到 Wi-Fi 断开或重连会清掉板内采样缓存，保留机主设置。陌生网关只能发现设备。借用网关时单独授权，默认仅本地读取。买到未清空的设备时，请先通过可信电脑核对实物编号，经 USB 明确清空后再配网。怀疑固件被改动时优先用可信恢复包完整重装。原机主需另行停用已有云连接。尚待实机验证，未发布固件。
 
-[认领、撤权与交接 / Claim, revoke and transfer](https://github.com/chuanjianghe1024-cmd/FluentControl/blob/6a51605463ab218b0fdd60f5ab88c40e90de3621/docs/fcs-ownership.md)
+[认领、撤权与交接 / Claim, revoke and transfer](https://github.com/chuanjianghe1024-cmd/FluentControl/blob/main/docs/fcs-ownership.md)
 
 The preview retains the factory device ID while rotating credentials after a wipe and a fresh claim. A detected Wi-Fi reconnection clears board samples and preserves ownership. Only the owner can grant another Gateway access. Before using a second-hand board, clear it offline over USB. Use trusted recovery firmware if its origin is uncertain. Old cloud links require separate retirement. No firmware release or live service is included.
 
