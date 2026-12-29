@@ -14,12 +14,14 @@ Public driver, firmware and gateway downloads for FluentControl. This repository
 
 使用配套开发固件及逐板独立制标的 C3 时，首次认领只需接通电源。无需 USB 数据连接、额外网关、账号或公网。**机身 Wi-Fi 码请用系统相机扫描，网关一次性码请用手机应用扫描。** 当前为开发预览，尚未发布配套正式包。请勿将其他型号的开发板当作已制标的 FCS 设备。
 
-1. 用系统相机扫随板标签，或按标签密码连接对应的 FCS 热点。在通电后 10 分钟内用系统浏览器打开 `http://192.168.4.1/`，只在自己的可信设备热点中访问。核对板号并明确认领。
-2. 认领后可预览本地光照。先保存机主文件到安全的本地目录，再设置家庭 Wi-Fi。请在 3 分钟内完成，设备联网后热点约 20 秒关闭。不要上传、转发机主文件或把含有密码的二维码发到公开问题中。
+1. 用系统相机扫随板标签，或按标签密码连接对应的热点（例如 `FC-WU-DRW-NA`）。新版每台板使用独立的 10 位随机密码。在通电后 10 分钟内用系统浏览器打开 `http://192.168.4.1/`，只在自己的可信设备热点中访问。核对板号并明确认领。
+2. 认领后可预览本地光照。先保存机主文件到安全的本地目录，再设置家庭 Wi-Fi。每次认领会生成本次归属专用的网关热点名和密码，按需开启。网关名保留机身标签的首尾字母，中段改变。最多接入 4 台设备，签名读取仍需另外授权。请在 3 分钟内完成，设备联网后热点约 20 秒关闭。不要上传、转发机主文件或把含有密码的二维码发到公开问题中。
 3. 需要桌面或手机长期订阅时，按[本地网关和手机配对指南](https://github.com/chuanjianghe1024-cmd/FluentControl/blob/main/docs/fcs-ownership.md)导入机主文件。发现附近设备不代表已授权。局域网配对不会启用云上传或远程控制。
-4. 已绑定的二手设备可由获授权的持有人通过可信电脑 USB 核对完整板号、确认强制清空。抹除不可撤销，无需原账号。请保管电脑本次显示的新密码，重启后据此无线认领。旧标签不能重新取得权限。来源不明的设备请先核对硬件和固件。
+4. 已绑定的二手设备可由获授权的持有人通过可信电脑 USB 核对完整板号、确认强制清空。抹除不可撤销，无需原账号。新版普通清空恢复机身默认网络与密码，清除原有的家庭网络设置、机主授权和专属网关密码。旧版以电脑显示为准。知道默认密码的附近人员可能抢先认领，请在可信地点清空后立即认领，或通过 USB 完成。完整重装会擦除配对文件。来源不明的设备请先核对硬件和固件。
 
-A newly labelled C3 starts its own password-protected setup network on power-up. Use the system camera for the Wi-Fi label, confirm the board ID at `http://192.168.4.1/`, save the owner file privately, then optionally configure Wi-Fi. No PC or account is required to claim. A previously bound board needs an explicit physical USB wipe for forced transfer. Use the new password shown once after erasure. The phone app uses a separate short-lived Gateway QR for subscriptions. This is a development preview, with no public firmware release.
+A newly labelled C3 starts its own password-protected setup network on power-up. Use the system camera for the Wi-Fi label, confirm the board ID at `http://192.168.4.1/`, save the owner file privately, then optionally configure Wi-Fi. No PC or account is required to claim. A previously bound board needs an explicit physical USB wipe for forced transfer. A normal wipe restores the same printed network and password. Anyone nearby with the default password can claim the unowned board, so complete transfers in a trusted location. Each claim generates a separate optional local Gateway network, with access to data still subject to individual grants. Reinstalling the entire firmware erases the label file. The phone app uses a separate short-lived Gateway QR for subscriptions. This is a development preview, with no public firmware release.
+
+同批交付的设备可用批量制标为最多 64 台分配不重复的首音节和不重复的尾音节。机身码只负责连接设备热点，不包含软件下载地址。Windows 上启动本机 FCS Gateway 并插入 USB 数据线后可自动发现，必要时点“扫描 USB / 局域网”。发现设备不会触发认领或清空。
 
 ## 设备归属与二手交接预览 / C3 ownership and resale
 
@@ -27,7 +29,7 @@ A newly labelled C3 starts its own password-protected setup network on power-up.
 
 [认领、撤权与交接 / Claim, revoke and transfer](https://github.com/chuanjianghe1024-cmd/FluentControl/blob/main/docs/fcs-ownership.md)
 
-The preview retains the factory device ID while rotating credentials after a wipe and a fresh claim. A detected Wi-Fi reconnection clears board samples and preserves ownership. Only the owner can grant another Gateway access. Before using a second-hand board, clear it offline over USB. Use trusted recovery firmware if its origin is uncertain. Old cloud links require separate retirement. No firmware release or live service is included.
+The preview retains the factory device ID and default Wi-Fi label while rotating owner, reader and Gateway credentials after a wipe and a fresh claim. A detected Wi-Fi reconnection clears board samples and preserves ownership. Only the owner can grant another Gateway access. Before using a second-hand board, clear it offline over USB. Use trusted recovery firmware if its origin is uncertain. Old cloud links require separate retirement. No firmware release or live service is included.
 
 ## 离线采样与可选同步预览 / Offline sampling and optional sync
 
