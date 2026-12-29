@@ -10,6 +10,14 @@ Public driver, firmware and gateway downloads for FluentControl. This repository
 
 **The distribution repository is initialized; no production firmware is available yet. Versions and filenames below are naming examples, not published releases.**
 
+## 神牛 LE300Bi 蓝牙桥开发预览 / Godox LE300Bi BLE bridge preview
+
+FCS C3 SuperMini 或 ESP32-S3-BOX-3 提供蓝牙连接，Windows/Linux 本机 Gateway 适配器经 USB 扫描灯具、读取状态和执行照度联动。先验证扫描和联动预览。已有 App 绑定请保留，配网会改变网络归属。尚待实机验证，本仓库暂无此功能的固件下载。
+
+[本机适配器与验证指南 / USB adapter and test guide](https://github.com/chuanjianghe1024-cmd/FluentControl/blob/c2578b27f12de50b80f7402801356c3c510160da/docs/fcs-godox.md)
+
+The optional host adapter uses the board's Bluetooth radio. Scan and preview lux presets before provisioning. Preserve existing app bindings. Hardware testing and a public firmware release are pending.
+
 ## S3 桌面助手开发预览 / S3 desktop assistant preview
 
 ESP32-S3-BOX-3 使用独立固件和板载触屏、麦克风、扬声器。它能独立读取本地 C3 信号，也能挂到 Windows 或 Linux Gateway。语音问答需另行配置主机服务。请核对板型，勿用 C3 恢复包刷写 S3。暂未发布 S3 固件，实机验收待完成。
