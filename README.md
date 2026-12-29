@@ -10,11 +10,19 @@ Public driver, firmware and gateway downloads for FluentControl. This repository
 
 **The distribution repository is initialized; no production firmware is available yet. Versions and filenames below are naming examples, not published releases.**
 
+## 设备归属与二手交接预览 / C3 ownership and resale
+
+新开发版 C3 使用原厂硬件编号识别主板，每次清空后重新认领都会产生不同的授权。检测到 Wi-Fi 断开或重连会清掉板内采样缓存，保留机主设置。陌生网关只能发现设备。借用网关时单独授权，默认仅本地读取。买到未清空的设备时，请先通过可信电脑核对实物编号，经 USB 明确清空后再配网。怀疑固件被改动时优先用可信恢复包完整重装。原机主需另行停用已有云连接。尚待实机验证，未发布固件。
+
+[认领、撤权与交接 / Claim, revoke and transfer](https://github.com/chuanjianghe1024-cmd/FluentControl/blob/6a51605463ab218b0fdd60f5ab88c40e90de3621/docs/fcs-ownership.md)
+
+The preview retains the factory device ID while rotating credentials after a wipe and a fresh claim. A detected Wi-Fi reconnection clears board samples and preserves ownership. Only the owner can grant another Gateway access. Before using a second-hand board, clear it offline over USB. Use trusted recovery firmware if its origin is uncertain. Old cloud links require separate retirement. No firmware release or live service is included.
+
 ## 离线采样与可选同步预览 / Offline sampling and optional sync
 
 新版 C3 在传感器转换完成时记录时间。USB 校时无需公网，未校时时网关标记估算时间。Windows、Linux 和 NAS 可单独开启本地记录。手机与 S3 可分别授权上传汇总，默认关闭。断网补传只进入历史。S3 待传数据保存在内存，断电会清空。目前没有配套公开固件或已部署的在线服务。
 
-[本地记录、校时与验证 / Local recording, clock setup and verification](https://github.com/chuanjianghe1024-cmd/FluentControl/blob/5f3e48d8aad86cffde32aa2cf68cc24816b351ac/docs/fcs-history.md)
+[本地记录、校时与验证 / Local recording, clock setup and verification](https://github.com/chuanjianghe1024-cmd/FluentControl/blob/6a51605463ab218b0fdd60f5ab88c40e90de3621/docs/fcs-history.md)
 
 The C3 records conversion time at the source. An offline USB clock sync enables UTC timestamps. Windows, Linux and NAS can keep a local journal. Direct uploads from a phone or S3 require separate grants. Uploads are disabled by default. The S3 queue is volatile. Hardware acceptance and public firmware distribution are pending.
 
