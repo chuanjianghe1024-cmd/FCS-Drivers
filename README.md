@@ -10,6 +10,14 @@ Public driver, firmware and gateway downloads for FluentControl. This repository
 
 **The distribution repository is initialized; no production firmware is available yet. Versions and filenames below are naming examples, not published releases.**
 
+## 离线采样与可选同步预览 / Offline sampling and optional sync
+
+新版 C3 在传感器转换完成时记录时间。USB 校时无需公网，未校时时网关标记估算时间。Windows、Linux 和 NAS 可单独开启本地记录。手机与 S3 可分别授权上传汇总，默认关闭。断网补传只进入历史。S3 待传数据保存在内存，断电会清空。目前没有配套公开固件或已部署的在线服务。
+
+[本地记录、校时与验证 / Local recording, clock setup and verification](https://github.com/chuanjianghe1024-cmd/FluentControl/blob/5f3e48d8aad86cffde32aa2cf68cc24816b351ac/docs/fcs-history.md)
+
+The C3 records conversion time at the source. An offline USB clock sync enables UTC timestamps. Windows, Linux and NAS can keep a local journal. Direct uploads from a phone or S3 require separate grants. Uploads are disabled by default. The S3 queue is volatile. Hardware acceptance and public firmware distribution are pending.
+
 ## 神牛 LE300Bi 蓝牙桥开发预览 / Godox LE300Bi BLE bridge preview
 
 FCS C3 SuperMini 或 ESP32-S3-BOX-3 提供蓝牙连接，Windows/Linux 本机 Gateway 适配器经 USB 扫描灯具、读取状态和执行照度联动。先验证扫描和联动预览。已有 App 绑定请保留，配网会改变网络归属。尚待实机验证，本仓库暂无此功能的固件下载。
