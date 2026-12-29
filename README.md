@@ -31,6 +31,14 @@ A newly labelled C3 starts its own password-protected setup network on power-up.
 
 The preview retains the factory device ID and default Wi-Fi label while rotating owner, reader and Gateway credentials after a wipe and a fresh claim. A detected Wi-Fi reconnection clears board samples and preserves ownership. Only the owner can grant another Gateway access. Before using a second-hand board, clear it offline over USB. Use trusted recovery firmware if its origin is uncertain. Old cloud links require separate retirement. No firmware release or live service is included.
 
+### 光照原型机与换主 / Light sensor handover
+
+配套开发版只在本板出厂标签明确预设 BH1750 时，才在普通 USB 清空后重建标准光照模块。用户添加的模块、采样设置和旧授权全部清除。旧版未记录出厂地址时需要手动安装。完整重装会擦除标签和预设，先通过 USB 认领。Windows 同机遇到本板旧机主凭据时，可在核对空板状态后点“USB 重新认领”，手动输入完整板号。无线导入不会替换凭据。请使用同一测试批次的安装器及其内置 Gateway，旧正式版 v0.3.145 无法签名读取这一代固件。仅供预览，尚无公开测试包或实机验收结论。
+
+A normal USB transfer restores only an explicitly provisioned factory BH1750. User bindings and grants are cleared. Full recovery removes the label and preset. Reclaim over USB, reinstall the sensor and select it again in FC. On the same Windows PC, confirm the full device ID to replace that board's stale owner file. Use the matching preview Setup with its bundled Gateway. Hardware validation and public downloads are pending.
+
+[配套 Gateway 操作说明 / Gateway instructions](https://github.com/chuanjianghe1024-cmd/FluentControl/blob/a4e596d78822df49be4a6de39fae088ee212b102/docs/fcs-ownership.md)
+
 ## 离线采样与可选同步预览 / Offline sampling and optional sync
 
 新版 C3 在传感器转换完成时记录时间。USB 校时无需公网，未校时时网关标记估算时间。Windows、Linux 和 NAS 可单独开启本地记录。手机与 S3 可分别授权上传汇总，默认关闭。断网补传只进入历史。S3 待传数据保存在内存，断电会清空。目前没有配套公开固件或已部署的在线服务。
@@ -59,14 +67,14 @@ The stock ESP32-S3-BOX-3 can act as a local read-only Gateway or attach to a Win
 
 ## C3 通用硬件模块开发预览 / C3 module preview
 
-同一款 FCS ESP32-C3 SuperMini 固件支持 BH1750 光照、SHT40 温湿度、门磁或按钮、PIR 人体感应。配套 Windows Gateway 在“硬件模块”中通过 USB 安装预设或导入 `.fcsmodule`、试读、调整后台采样和卸载。新装或恢复后先安装所需模块。清单仅绑定内置驱动，不能单独刷机。没有新增 PCB 要求。
+同一款 FCS ESP32-C3 SuperMini 固件支持 BH1750 光照、SHT40 温湿度、门磁或按钮、PIR 人体感应。配套 Windows Gateway 在“硬件模块”中通过 USB 安装预设或导入 `.fcsmodule`、试读、调整后台采样和卸载。未预装或完整重装后再手动安装所需模块。清单仅绑定内置驱动，不能单独刷机。没有新增 PCB 要求。
 
 - [接线与开发规范 / Wiring and specification](https://github.com/chuanjianghe1024-cmd/FluentControl/blob/1e7d10e7c54e4fa1685d79997f96b0ed4606d1c8/docs/fcs-hardware-modules.md)
 - [四种清单示例 / Example manifests](https://github.com/chuanjianghe1024-cmd/FluentControl/tree/1e7d10e7c54e4fa1685d79997f96b0ed4606d1c8/examples/fcs-modules)
 
 上述链接固定到开发预览版本。尚未发布配套固件，实机验收待完成。请按后续 Release 标注的硬件版本、固件和 Gateway 配套使用。
 
-The linked preview describes four built-in inputs on the same FCS SuperMini firmware. Use matching Windows Gateway builds over USB to install a preset or manifest, test readings, configure individual sampling and remove modules. New or restored boards start empty. The example files only bind drivers. Compatible downloads and hardware acceptance are pending.
+The linked preview describes four built-in inputs on the same FCS SuperMini firmware. Use matching Windows Gateway builds over USB to install a preset or manifest, test readings, configure individual sampling and remove modules. Boards without a factory preset and fully reinstalled boards start empty. The example files only bind drivers. Compatible downloads and hardware acceptance are pending.
 
 ## 自制与验证
 
